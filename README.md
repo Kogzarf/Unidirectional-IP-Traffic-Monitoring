@@ -308,5 +308,3 @@ tests/           unit and integration tests
 - Lateral movement is inferred from flow metadata. Bidirectional traffic is
   used as a success proxy; the detector cannot see authentication, credentials,
   commands or file access.
-#   U n i d i r e c t i o n a l - I P - T r a f f i c - M o n i t o r i n g  
- 
