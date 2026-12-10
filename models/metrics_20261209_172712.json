@@ -1,0 +1,231 @@
+{
+  "split_strategy": "capture_separated_stratified_group",
+  "capture_split_available": true,
+  "accuracy": 0.9462686567164179,
+  "validation_f1_macro": 0.9551371286665404,
+  "precision_macro": 0.9643564356435643,
+  "recall_macro": 0.9454545454545455,
+  "f1_macro": 0.9408132530120483,
+  "classification_report": {
+    "BENIGN": {
+      "precision": 1.0,
+      "recall": 0.45454545454545453,
+      "f1-score": 0.625,
+      "support": 330.0
+    },
+    "C2_BEACON": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 333.0
+    },
+    "DDOS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 350.0
+    },
+    "DGA": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 333.0
+    },
+    "DNS_TUNNEL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 333.0
+    },
+    "ENCRYPTED_ANOMALY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 333.0
+    },
+    "EXFILTRATION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 333.0
+    },
+    "HOST_DISCOVERY": {
+      "precision": 0.6435643564356436,
+      "recall": 1.0,
+      "f1-score": 0.7831325301204819,
+      "support": 325.0
+    },
+    "LATERAL_MOVEMENT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 330.0
+    },
+    "PORT_SCAN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 350.0
+    },
+    "accuracy": 0.9462686567164179,
+    "macro avg": {
+      "precision": 0.9643564356435643,
+      "recall": 0.9454545454545455,
+      "f1-score": 0.9408132530120483,
+      "support": 3350.0
+    },
+    "weighted avg": {
+      "precision": 0.965420422639279,
+      "recall": 0.9462686567164179,
+      "f1-score": 0.9420203200863153,
+      "support": 3350.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      150,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      180,
+      0,
+      0
+    ],
+    [
+      0,
+      333,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      350,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      333,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      333,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      333,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      333,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      325,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      330,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      350
+    ]
+  ],
+  "cv_f1_mean": 0.9501331589844175,
+  "cv_f1_std": 0.04603518664226022,
+  "cv_folds": 5,
+  "feature_importance": {
+    "w30_packet_count": 0.044832493429400294,
+    "w60_packet_count": 0.039224515588143924,
+    "source_window_unique_ports": 0.031162254263240496,
+    "w5_packet_count": 0.027921387404495866,
+    "iat_count": 0.025607642184787123,
+    "window_packet_count": 0.02480754393614965,
+    "iat_std": 0.024600778920055886,
+    "src_port": 0.024333734536835436,
+    "duration": 0.02124575737071786,
+    "burstiness": 0.02092183165603275,
+    "s2d_packet_count": 0.018868502406090018,
+    "max_packet_size": 0.018016923861435708,
+    "iat_median": 0.01788806316290948,
+    "ack_count": 0.01774014385490453,
+    "w60_pps": 0.016610920284534994,
+    "dns_nxdomain_count": 0.01586835872617794,
+    "w1_bps": 0.015809071876099624,
+    "src_port_category": 0.015733903231807466,
+    "packet_count": 0.015392469825536487,
+    "w30_pps": 0.014896636279046319
+  }
+}

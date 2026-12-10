@@ -1,0 +1,231 @@
+{
+  "split_strategy": "capture_separated_stratified_group",
+  "capture_split_available": true,
+  "accuracy": 1.0,
+  "validation_f1_macro": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "f1_macro": 1.0,
+  "classification_report": {
+    "BENIGN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 320.0
+    },
+    "C2_BEACON": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 333.0
+    },
+    "DDOS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 350.0
+    },
+    "DGA": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 333.0
+    },
+    "DNS_TUNNEL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 333.0
+    },
+    "ENCRYPTED_ANOMALY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 333.0
+    },
+    "EXFILTRATION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 333.0
+    },
+    "HOST_DISCOVERY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 325.0
+    },
+    "LATERAL_MOVEMENT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 330.0
+    },
+    "PORT_SCAN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 350.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3340.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3340.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      333,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      350,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      333,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      333,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      333,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      333,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      325,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      330,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      350
+    ]
+  ],
+  "cv_f1_mean": 1.0,
+  "cv_f1_std": 0.0,
+  "cv_folds": 5,
+  "feature_importance": {
+    "w30_packet_count": 0.03911265132565849,
+    "w60_packet_count": 0.03858774217794422,
+    "window_packet_count": 0.026854775598436537,
+    "w60_unique_ports": 0.025896462406469197,
+    "source_window_syn_count": 0.024727975452617405,
+    "duration": 0.024024831035466942,
+    "iat_median": 0.023522561565090905,
+    "source_window_unique_destinations": 0.022781822319389383,
+    "w60_pps": 0.021958654222264985,
+    "window_unique_ports": 0.021367606429264514,
+    "d2s_packet_count": 0.021097046232268286,
+    "dst_port_category": 0.018890630252376858,
+    "outbound_ratio": 0.018684510904510163,
+    "dns_response_count": 0.018437488679834208,
+    "s2d_byte_count": 0.017776379021246336,
+    "s2d_packet_count": 0.017622846409345173,
+    "w5_unique_sources": 0.016826671433277266,
+    "source_window_unique_ports": 0.016811042007014436,
+    "w1_pps": 0.015901048507780707,
+    "w5_packet_count": 0.015876663139937842
+  }
+}

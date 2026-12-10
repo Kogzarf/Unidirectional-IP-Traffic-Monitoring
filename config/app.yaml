@@ -1,0 +1,36 @@
+app:
+  name: UniShield
+  version: "0.1.0"
+  description: "Passive AI-Based Detection of Cyber Threats in Unidirectional IP Traffic"
+
+server:
+  host: "127.0.0.1"
+  port: 8000
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://localhost:3000"
+
+database:
+  url: "sqlite:///./unishield.db"
+  echo: false
+
+replay:
+  default_speed: 10.0
+  max_speed: 1000.0
+
+live_capture:
+  default_filter: ""
+  queue_size: 20000
+  poll_interval_seconds: 0.1
+  pcap_dir: "data/live"
+  prefer_wireshark: true
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  file: null
+
+security:
+  max_pcap_size_mb: 500
+  max_packet_parse_bytes: 65535
+  allow_raw_socket: false

@@ -1,0 +1,141 @@
+flow:
+  idle_timeout_seconds: 60
+  max_duration_seconds: 3600
+  max_flows_memory: 1000000
+
+windows:
+  sizes_seconds:
+    - 1
+    - 5
+    - 30
+    - 60
+
+thresholds:
+  syn_flood:
+    syn_packets_per_second: 500
+    syn_ack_ratio_max: 0.1
+    unique_sources_min: 5
+    window_seconds: 5
+
+  udp_flood:
+    udp_packets_per_second: 300
+    udp_bytes_per_second: 1000000
+    unique_sources_min: 5
+    window_seconds: 5
+
+  port_scan:
+    unique_ports: 25
+    unique_hosts: 10
+    attempts: 50
+    window_seconds: 60
+
+  c2_beacon:
+    min_connections: 5
+    cv_max: 0.2
+    periodicity_threshold: 0.6
+    window_seconds: 300
+
+  dns_tunnel:
+    query_length_min: 50
+    entropy_min: 3.5
+    queries_per_second_min: 5
+    long_query_ratio_min: 0.3
+    query_count_min: 5
+
+  dga:
+    entropy_min: 3.2
+    domain_length_min: 12
+    ngram_score_threshold: -5.0
+    unique_nxdomains_min: 5
+    min_query_count: 10
+
+  encrypted_anomaly:
+    unusual_cipher_threshold: 0.8
+    timing_anomaly_threshold: 2.0
+    destination_rarity_min: 0.9
+
+  exfiltration:
+    outbound_ratio_threshold: 5.0
+    volume_bytes_threshold: 1000000
+    unidirectional_volume_multiplier: 2.0
+    volume_zscore_threshold: 3.0
+    rare_destination_threshold: 0.9
+    baseline_window_minutes: 30
+
+  host_discovery:
+    # Flow-metadata sweep: many short ICMP echo / TCP SYN probes to distinct hosts.
+    unique_hosts_min: 15
+    window_seconds: 60
+    max_packets_per_host: 3
+    max_bytes_per_host: 1200
+    probe_ratio_min: 0.8
+    # ARP sweep path: requires Layer 2 capture visibility.
+    arp_unique_targets_min: 15
+    arp_window_seconds: 60
+    allowlist_sources: []
+    allowlist_destinations: []
+    allowlist_macs: []
+    alert_cooldown_seconds: 60
+
+  arp_spoofing:
+    # Layer 2 only. A conflicting MAC must contradict a recent observed binding.
+    window_seconds: 60
+    binding_ttl_seconds: 600
+    min_conflicting_replies: 2
+    min_baseline_observations: 1
+    allowlist_ips: []
+    allowlist_macs: []
+    alert_cooldown_seconds: 60
+
+  ip_spoofing:
+    # Requires Ethernet source MACs. Unfamiliar sources alone never alert.
+    local_cidrs:
+      - 10.0.0.0/8
+      - 172.16.0.0/12
+      - 192.168.0.0/16
+    window_seconds: 60
+    binding_ttl_seconds: 300
+    min_distinct_macs: 2
+    min_observations: 4
+    min_conflict_span_seconds: 1.0
+    allowlist_ips: []
+    allowlist_macs: []
+    protected_bindings: []
+    alert_cooldown_seconds: 60
+
+  lateral_movement:
+    # Flow metadata only: no authentication, command or credential visibility.
+    internal_cidrs:
+      - 10.0.0.0/8
+      - 172.16.0.0/12
+      - 192.168.0.0/16
+    service_ports: [22, 135, 139, 445, 1433, 3306, 3389, 5432, 5900, 5985, 5986]
+    unique_internal_hosts_min: 5
+    min_successful_connections: 3
+    success_ratio_min: 0.6
+    max_distinct_service_ports: 3
+    window_seconds: 300
+    allowlist_sources: []
+    allowlist_destinations: []
+    alert_cooldown_seconds: 60
+
+severity:
+  low_max: 24
+  medium_max: 49
+  high_max: 74
+  critical_max: 100
+
+  weights:
+    threat_score: 0.3
+    traffic_impact: 0.25
+    confidence: 0.25
+    persistence: 0.2
+
+dedup:
+  cooldown_seconds: 10
+  max_occurrences: 1000
+
+alert:
+  max_evidence_items: 20
+  id_prefix: "ALR"
+  id_counter_start: 1

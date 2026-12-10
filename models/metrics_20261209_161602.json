@@ -1,0 +1,179 @@
+{
+  "split_strategy": "capture_separated_stratified_group",
+  "capture_split_available": true,
+  "accuracy": 1.0,
+  "validation_f1_macro": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "f1_macro": 1.0,
+  "classification_report": {
+    "BENIGN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 400.0
+    },
+    "C2_BEACON": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 417.0
+    },
+    "DDOS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 450.0
+    },
+    "DGA": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 417.0
+    },
+    "DNS_TUNNEL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 416.0
+    },
+    "ENCRYPTED_ANOMALY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 416.0
+    },
+    "EXFILTRATION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 417.0
+    },
+    "PORT_SCAN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 400.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3333.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3333.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      400,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      417,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      450,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      417,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      416,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      416,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      417,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      400
+    ]
+  ],
+  "cv_f1_mean": 1.0,
+  "cv_f1_std": 0.0,
+  "cv_folds": 5,
+  "feature_importance": {
+    "original_src_ip": 0.043845196154796706,
+    "source_window_syn_count": 0.02875310848464687,
+    "s2d_packet_count": 0.027182485453262042,
+    "w60_bps": 0.024366665205049244,
+    "d2s_packet_count": 0.0242909936844107,
+    "iat_count": 0.02417864582489858,
+    "w30_packet_count": 0.023911666021451533,
+    "w1_packet_count": 0.023255850649715942,
+    "max_packet_size": 0.022500136779533143,
+    "duration": 0.021635276417610268,
+    "iat_median": 0.02142922291671008,
+    "w60_pps": 0.021196754635395405,
+    "dns_response_count": 0.01999034664319175,
+    "iat_max": 0.019924900305489844,
+    "w5_packet_count": 0.019271365285812168,
+    "w60_packet_count": 0.017463843768317007,
+    "window_packet_count": 0.01742879263855447,
+    "packet_count": 0.01730192856837527,
+    "dst_port_category": 0.016282241146194816,
+    "dns_nxdomain_count": 0.016043380593185642
+  }
+}

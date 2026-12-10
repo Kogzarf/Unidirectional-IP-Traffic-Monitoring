@@ -1,0 +1,179 @@
+{
+  "split_strategy": "capture_separated_stratified_group",
+  "capture_split_available": true,
+  "accuracy": 1.0,
+  "validation_f1_macro": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "f1_macro": 1.0,
+  "classification_report": {
+    "BENIGN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 400.0
+    },
+    "C2_BEACON": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 450.0
+    },
+    "DDOS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 450.0
+    },
+    "DGA": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 400.0
+    },
+    "DNS_TUNNEL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 400.0
+    },
+    "ENCRYPTED_ANOMALY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 400.0
+    },
+    "EXFILTRATION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 400.0
+    },
+    "PORT_SCAN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 450.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3350.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3350.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      400,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      450,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      450,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      400,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      400,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      400,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      400,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      450
+    ]
+  ],
+  "cv_f1_mean": 1.0,
+  "cv_f1_std": 0.0,
+  "cv_folds": 5,
+  "feature_importance": {
+    "w5_pps": 0.043358818397310844,
+    "w30_bps": 0.042241516766965026,
+    "w30_unique_ports": 0.03821101152206095,
+    "w5_unique_sources": 0.03783378331392959,
+    "w60_unique_destinations": 0.03402773725803779,
+    "w60_packet_count": 0.03402014254226094,
+    "w30_pps": 0.032932563138412266,
+    "window_unique_destinations": 0.03285365176404029,
+    "w5_unique_destinations": 0.03186860482474371,
+    "w30_packet_count": 0.031522069367539964,
+    "window_packet_count": 0.03127790090392866,
+    "w1_bps": 0.030877152351405663,
+    "w30_unique_destinations": 0.0304456486014924,
+    "w5_bps": 0.028264027545318145,
+    "w60_pps": 0.02750594668961724,
+    "w5_packet_count": 0.027274527370553005,
+    "w5_unique_ports": 0.027188031774271162,
+    "w60_bps": 0.027092247035313304,
+    "window_unique_ports": 0.025771911293119478,
+    "dns_mean_entropy": 0.02468353483543578
+  }
+}

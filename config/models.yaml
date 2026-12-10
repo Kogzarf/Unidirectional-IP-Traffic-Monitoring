@@ -1,0 +1,22 @@
+models:
+  threat_classifier:
+    version: "2.0"
+    path: "models/threat_classifier_latest.joblib"
+    feature_schema: "features_v1"
+    algorithm: "random_forest"
+    training_dataset: "data/processed/flows.parquet"
+    training_date: "2026-12-09"
+
+  anomaly_detector:
+    version: "1.0"
+    path: "models/anomaly_detector_v1.joblib"
+    algorithm: "isolation_forest"
+    training_dataset: null
+    training_date: null
+
+  dns_ngram_model:
+    version: "1.0"
+    path: "models/dns_ngram_v1.joblib"
+    algorithm: "character_ngram"
+    ngram_range: [2, 4]
+    training_dataset: null

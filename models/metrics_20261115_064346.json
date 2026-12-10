@@ -1,0 +1,180 @@
+{
+  "split_strategy": "random_split_insufficient_capture_coverage",
+  "capture_split_available": false,
+  "accuracy": 0.998766954377312,
+  "validation_f1_macro": 0.371875,
+  "precision_macro": 0.37264150943396224,
+  "recall_macro": 0.375,
+  "f1_macro": 0.3738095238095238,
+  "classification_report": {
+    "BENIGN": {
+      "precision": 0.9811320754716981,
+      "recall": 1.0,
+      "f1-score": 0.9904761904761905,
+      "support": 52.0
+    },
+    "C2_BEACON": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "DDOS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 738.0
+    },
+    "DGA": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "DNS_TUNNEL": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "ENCRYPTED_ANOMALY": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "EXFILTRATION": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "PORT_SCAN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "accuracy": 0.998766954377312,
+    "macro avg": {
+      "precision": 0.37264150943396224,
+      "recall": 0.375,
+      "f1-score": 0.3738095238095238,
+      "support": 811.0
+    },
+    "weighted avg": {
+      "precision": 0.9975571737663728,
+      "recall": 0.998766954377312,
+      "f1-score": 0.9981563032117903,
+      "support": 811.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      52,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      738,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20
+    ]
+  ],
+  "cv_f1_mean": null,
+  "cv_f1_std": null,
+  "cv_folds": 0,
+  "cv_unavailable_reason": "At least one class has fewer than two samples",
+  "feature_importance": {
+    "connection_attempts": 0.04954859958247771,
+    "w60_packet_count": 0.04203119024787602,
+    "window_packet_count": 0.03448323475451793,
+    "w30_bps": 0.03373643632713065,
+    "w1_pps": 0.03313571443810958,
+    "w5_bps": 0.032155360575189,
+    "w5_packet_count": 0.030055201211993884,
+    "w1_bps": 0.027786393593064448,
+    "w1_unique_sources": 0.026946897612214554,
+    "iat_mean": 0.02607756477705517,
+    "s2d_byte_count": 0.025610533037433148,
+    "w5_pps": 0.025238183715867325,
+    "syn_count": 0.024978729434894573,
+    "mean_packet_size": 0.02436243035912088,
+    "w60_bps": 0.024220344852887345,
+    "burstiness": 0.024012072768685534,
+    "w1_packet_count": 0.021699220128326882,
+    "src_port_category": 0.021257285212564564,
+    "w5_unique_sources": 0.021042962194941797,
+    "packet_count": 0.020528996790930027
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "model": "models\\threat_classifier_latest.joblib",
+  "model_version": "20261209_170705",
+  "rows": 5405,
+  "accuracy": 1.0,
+  "per_capture": [
+    {
+      "pcap": "c2_beacon.pcap",
+      "rows": 1,
+      "accuracy": 1.0,
+      "predictions": {
+        "C2_BEACON": 1
+      }
+    },
+    {
+      "pcap": "dga.pcap",
+      "rows": 1,
+      "accuracy": 1.0,
+      "predictions": {
+        "DGA": 1
+      }
+    },
+    {
+      "pcap": "dns_tunnel.pcap",
+      "rows": 1,
+      "accuracy": 1.0,
+      "predictions": {
+        "DNS_TUNNEL": 1
+      }
+    },
+    {
+      "pcap": "encrypted_anomaly.pcap",
+      "rows": 1,
+      "accuracy": 1.0,
+      "predictions": {
+        "ENCRYPTED_ANOMALY": 1
+      }
+    },
+    {
+      "pcap": "large_upload.pcap",
+      "rows": 1,
+      "accuracy": 1.0,
+      "predictions": {
+        "EXFILTRATION": 1
+      }
+    },
+    {
+      "pcap": "mixed_benign.pcap",
+      "rows": 100,
+      "accuracy": 1.0,
+      "predictions": {
+        "BENIGN": 100
+      }
+    },
+    {
+      "pcap": "normal_dns.pcap",
+      "rows": 100,
+      "accuracy": 1.0,
+      "predictions": {
+        "BENIGN": 100
+      }
+    },
+    {
+      "pcap": "normal_web.pcap",
+      "rows": 50,
+      "accuracy": 1.0,
+      "predictions": {
+        "BENIGN": 50
+      }
+    },
+    {
+      "pcap": "port_scan_fast.pcap",
+      "rows": 100,
+      "accuracy": 1.0,
+      "predictions": {
+        "PORT_SCAN": 100
+      }
+    },
+    {
+      "pcap": "port_scan_slow.pcap",
+      "rows": 50,
+      "accuracy": 1.0,
+      "predictions": {
+        "PORT_SCAN": 50
+      }
+    },
+    {
+      "pcap": "syn_flood.pcap",
+      "rows": 3000,
+      "accuracy": 1.0,
+      "predictions": {
+        "DDOS": 3000
+      }
+    },
+    {
+      "pcap": "udp_flood.pcap",
+      "rows": 2000,
+      "accuracy": 1.0,
+      "predictions": {
+        "DDOS": 2000
+      }
+    }
+  ],
+  "confusion_matrix": {
+    "BENIGN": {
+      "BENIGN": 250,
+      "C2_BEACON": 0,
+      "DDOS": 0,
+      "DGA": 0,
+      "DNS_TUNNEL": 0,
+      "ENCRYPTED_ANOMALY": 0,
+      "EXFILTRATION": 0,
+      "PORT_SCAN": 0
+    },
+    "C2_BEACON": {
+      "BENIGN": 0,
+      "C2_BEACON": 1,
+      "DDOS": 0,
+      "DGA": 0,
+      "DNS_TUNNEL": 0,
+      "ENCRYPTED_ANOMALY": 0,
+      "EXFILTRATION": 0,
+      "PORT_SCAN": 0
+    },
+    "DDOS": {
+      "BENIGN": 0,
+      "C2_BEACON": 0,
+      "DDOS": 5000,
+      "DGA": 0,
+      "DNS_TUNNEL": 0,
+      "ENCRYPTED_ANOMALY": 0,
+      "EXFILTRATION": 0,
+      "PORT_SCAN": 0
+    },
+    "DGA": {
+      "BENIGN": 0,
+      "C2_BEACON": 0,
+      "DDOS": 0,
+      "DGA": 1,
+      "DNS_TUNNEL": 0,
+      "ENCRYPTED_ANOMALY": 0,
+      "EXFILTRATION": 0,
+      "PORT_SCAN": 0
+    },
+    "DNS_TUNNEL": {
+      "BENIGN": 0,
+      "C2_BEACON": 0,
+      "DDOS": 0,
+      "DGA": 0,
+      "DNS_TUNNEL": 1,
+      "ENCRYPTED_ANOMALY": 0,
+      "EXFILTRATION": 0,
+      "PORT_SCAN": 0
+    },
+    "ENCRYPTED_ANOMALY": {
+      "BENIGN": 0,
+      "C2_BEACON": 0,
+      "DDOS": 0,
+      "DGA": 0,
+      "DNS_TUNNEL": 0,
+      "ENCRYPTED_ANOMALY": 1,
+      "EXFILTRATION": 0,
+      "PORT_SCAN": 0
+    },
+    "EXFILTRATION": {
+      "BENIGN": 0,
+      "C2_BEACON": 0,
+      "DDOS": 0,
+      "DGA": 0,
+      "DNS_TUNNEL": 0,
+      "ENCRYPTED_ANOMALY": 0,
+      "EXFILTRATION": 1,
+      "PORT_SCAN": 0
+    },
+    "PORT_SCAN": {
+      "BENIGN": 0,
+      "C2_BEACON": 0,
+      "DDOS": 0,
+      "DGA": 0,
+      "DNS_TUNNEL": 0,
+      "ENCRYPTED_ANOMALY": 0,
+      "EXFILTRATION": 0,
+      "PORT_SCAN": 150
+    }
+  }
+}

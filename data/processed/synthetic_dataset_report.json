@@ -1,0 +1,35 @@
+{
+  "generator": "scripts/generate_synthetic_dataset.py",
+  "created_at": "2026-12-09T17:27:07.481395+00:00",
+  "seed": 42,
+  "rows": 10000,
+  "per_class": 1000,
+  "capture_counts": {
+    "BENIGN": 12,
+    "DDOS": 20,
+    "PORT_SCAN": 12,
+    "C2_BEACON": 1000,
+    "DNS_TUNNEL": 1000,
+    "DGA": 1000,
+    "ENCRYPTED_ANOMALY": 1000,
+    "EXFILTRATION": 1000,
+    "HOST_DISCOVERY": 40,
+    "LATERAL_MOVEMENT": 200
+  },
+  "class_counts": {
+    "ENCRYPTED_ANOMALY": 1000,
+    "DNS_TUNNEL": 1000,
+    "DDOS": 1000,
+    "BENIGN": 1000,
+    "DGA": 1000,
+    "PORT_SCAN": 1000,
+    "EXFILTRATION": 1000,
+    "C2_BEACON": 1000,
+    "LATERAL_MOVEMENT": 1000,
+    "HOST_DISCOVERY": 1000
+  },
+  "feature_count": 114,
+  "elapsed_seconds": 30.94,
+  "source": "synthetic_balanced_v5",
+  "note": "Flows were generated as synthetic packet streams and passed through the production FlowManager and extract_features pipeline. The corpus includes benign hard negatives and excludes Layer 2-only ARP/IP spoofing. This is not real-world traffic; treat metrics as a reproducible benchmark, not a field guarantee."
+}

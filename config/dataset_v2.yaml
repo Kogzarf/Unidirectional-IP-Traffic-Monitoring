@@ -1,0 +1,110 @@
+dataset:
+  name: unishield_flows
+  version: "2.0.0"
+  seed: 42
+  output_dir: data/processed/ml_v2
+  staging_dir: data/interim/ml_v2/staging_v2
+  overwrite: true
+
+sources:
+  cicids2017:
+    root: data/interim/ml_v2/source_files/CICIDS2017
+    format: parquet
+    label_column: Label
+    files:
+      - file: Benign-Monday-no-metadata.parquet
+        capture_group: cicids2017_monday_benign
+      - file: Botnet-Friday-no-metadata.parquet
+        capture_group: cicids2017_friday_botnet
+      - file: Bruteforce-Tuesday-no-metadata.parquet
+        capture_group: cicids2017_tuesday_bruteforce
+      - file: DDoS-Friday-no-metadata.parquet
+        capture_group: cicids2017_friday_ddos
+      - file: DoS-Wednesday-no-metadata.parquet
+        capture_group: cicids2017_wednesday_dos
+      - file: Infiltration-Thursday-no-metadata.parquet
+        capture_group: cicids2017_thursday_infiltration
+      - file: Portscan-Friday-no-metadata.parquet
+        capture_group: cicids2017_friday_portscan
+      - file: WebAttacks-Thursday-no-metadata.parquet
+        capture_group: cicids2017_thursday_webattacks
+
+  cse_cic_ids2018:
+    root: data/interim/ml_v2/source_files/CSE_CIC_IDS2018
+    format: csv
+    label_column: Label
+    files:
+      - file: Friday-02-03-2018_TrafficForML_CICFlowMeter.csv
+        capture_group: cse2018_friday_2018_03_02
+      - file: Friday-16-02-2018_TrafficForML_CICFlowMeter.csv
+        capture_group: cse2018_friday_2018_02_16
+      - file: Friday-23-02-2018_TrafficForML_CICFlowMeter.csv
+        capture_group: cse2018_friday_2018_02_23
+      - file: Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv
+        capture_group: cse2018_tuesday_2018_02_20
+      - file: Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv
+        capture_group: cse2018_thursday_2018_03_01
+      - file: Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv
+        capture_group: cse2018_thursday_2018_02_15
+      - file: Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv
+        capture_group: cse2018_thursday_2018_02_22
+      - file: Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv
+        capture_group: cse2018_wednesday_2018_02_14
+      - file: Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv
+        capture_group: cse2018_wednesday_2018_02_21
+      - file: Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv
+        capture_group: cse2018_wednesday_2018_02_28
+
+classes:
+  # A class is included only when both thresholds pass. The explicit target
+  # classes below are the CIC classes the user asked to support. Custom
+  # classes are never inferred from generic Bot/DNS traffic.
+  target_classes:
+    - BENIGN
+    - DDOS
+    - PORT_SCAN
+    - BRUTE_FORCE
+    - WEB_ATTACK
+    - BOTNET
+    - INFILTRATION
+    - HEARTBLEED
+    - DOS_OR_DDOS
+  min_rows: 1000
+  min_capture_groups: 3
+  custom_classes:
+    - C2_BEACON
+    - DNS_TUNNEL
+    - DGA
+    - EXFILTRATION
+    - ENCRYPTED_ANOMALY
+
+split:
+  policy: group_optimised
+  seed: 42
+  search_iterations: 120000
+  target_fractions:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  min_train_rows_per_class: 1000
+  min_test_rows_per_class: 1000
+  max_test_fraction: 0.22
+
+test_balanced:
+  strategy: undersample_to_min_class
+  seed: 42
+
+dedupe:
+  feature_hash_seed: 42
+  label_hash_seed: 43
+
+imputation:
+  strategy: train_median
+  fallback_value: 0.0
+
+manifest:
+  compute_source_sha256: true
+  compute_output_sha256: true
+
+report:
+  regeneration_command: "python scripts/build_ml_dataset_v2.py --config config/dataset_v2.yaml"
